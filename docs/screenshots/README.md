@@ -9,6 +9,5 @@ Add these files here, then follow the comment in the Screenshots section of the 
 | `recommendations.png`   | Recommendations               |
 | `score-simulator.png`   | Score Simulator               |
 | `progress-tracker.png`  | Progress Tracker              |
-| `mobile.png`            | Any page on a phone width     |
 
 Use made-up numbers. Do not publish your real credit score, limits or balances.
