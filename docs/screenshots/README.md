@@ -1,13 +1,15 @@
 # Screenshots
 
-Add these files here, then follow the comment in the Screenshots section of the main README.
+This folder contains screenshots of the CreditWise application.
 
-| File                    | Page                          |
-| ----------------------- | ----------------------------- |
-| `dashboard.png`         | Dashboard with a saved profile |
-| `financial-profile.png` | Financial Profile form        |
-| `recommendations.png`   | Recommendations               |
-| `score-simulator.png`   | Score Simulator               |
-| `progress-tracker.png`  | Progress Tracker              |
+| Screenshot | Description |
+|---|---|
+| [dashboard.png](dashboard.png) | Main dashboard with credit overview |
+| [financial-profile.png](financial-profile.png) | Financial Profile form |
+| [recommendations.png](recommendations.png) | Personalized financial recommendations |
+| [score-simulator.png](score-simulator.png) | Credit Score Simulator |
+| [progress-tracker.png](progress-tracker.png) | Credit score progress tracking |
 
-Use made-up numbers. Do not publish your real credit score, limits or balances.
+All screenshots use sample data for demonstration purposes. No real credit scores, credit limits, or balances are displayed.
+
+For the complete project overview and screenshots, visit the [main README](../../README.md).
