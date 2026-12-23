@@ -50,7 +50,6 @@ _Screenshots will be added here._
 | Recommendations   | `docs/screenshots/recommendations.png`      |
 | Score Simulator   | `docs/screenshots/score-simulator.png`      |
 | Progress Tracker  | `docs/screenshots/progress-tracker.png`     |
-| Mobile view       | `docs/screenshots/mobile.png`               |
 
 <!--
 After adding the files, replace the note and table above with these lines:
