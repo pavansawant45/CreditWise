@@ -41,27 +41,22 @@ You enter your credit limit, balance and payment details. CreditWise calculates 
 
 ## Screenshots
 
-Screenshots will be added here.
-
-| Page | File to add |
-|---|---|
-| Dashboard | `docs/screenshots/dashboard.png` |
-| Financial Profile | `docs/screenshots/financial-profile.png` |
-| Recommendations | `docs/screenshots/recommendations.png` |
-| Score Simulator | `docs/screenshots/score-simulator.png` |
-| Progress Tracker | `docs/screenshots/progress-tracker.png` |
-
-After adding the files, replace the note and table above with:
-
-```markdown
+### 1. Dashboard
 ![Dashboard](docs/screenshots/dashboard.png)
-![Financial Profile](docs/screenshots/financial-profile.png)
-![Recommendations](docs/screenshots/recommendations.png)
-![Score Simulator](docs/screenshots/score-simulator.png)
-![Progress Tracker](docs/screenshots/progress-tracker.png)
-```
 
-Use made-up numbers in screenshots. Do not publish real credit scores, limits or balances.
+### 2. Financial Profile
+![Financial Profile](docs/screenshots/financial-profile.png)
+
+### 3. Recommendations
+![Recommendations](docs/screenshots/recommendations.png)
+
+### 4. Score Simulator
+![Score Simulator](docs/screenshots/score-simulator.png)
+
+### 5. Progress Tracker
+![Progress Tracker](docs/screenshots/progress-tracker.png)
+
+*Note: Screenshots use sample data for demonstration purposes. No real credit scores, credit limits, or balances are displayed.*
 
 ## Technologies
 
