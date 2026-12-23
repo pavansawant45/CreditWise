@@ -29,8 +29,7 @@ function ProfilePage() {
       {!data && <LoadMessage error={error} onRetry={retry} />}
       {data && <ProfileForm profile={data.profile} onSaved={() => setHasSaved(true)} />}
       <p className="page-note">
-        CreditWise saves the details you enter. There is no login, so anyone who can open
-        this app can see and change them. CreditWise does not contact any credit bureau.
+        Your financial information and progress history are private to your account.
       </p>
     </div>
   )

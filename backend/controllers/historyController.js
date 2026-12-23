@@ -1,4 +1,4 @@
-import FinancialProfile, { PROFILE_ID } from '../models/FinancialProfile.js'
+import FinancialProfile from '../models/FinancialProfile.js'
 import ProfileSnapshot from '../models/ProfileSnapshot.js'
 import { calculateUtilization } from '../utils/credit.js'
 import { runInOrder } from '../utils/runInOrder.js'
@@ -13,9 +13,12 @@ const SNAPSHOT_FIELDS = [
 ]
 
 function formatSnapshot(snapshot) {
-  const { _id, ...fields } = snapshot.toObject()
+  const fields = snapshot.toObject()
+  const id = fields._id
+  delete fields._id
+  delete fields.userId
   return {
-    id: _id,
+    id,
     ...fields,
     creditUtilization: calculateUtilization(fields.outstandingBalance, fields.totalCreditLimit),
   }
@@ -24,13 +27,13 @@ function formatSnapshot(snapshot) {
 // GET /api/history
 // Returns all snapshots, oldest first
 export async function getHistory(req, res) {
-  const snapshots = await ProfileSnapshot.find().sort({ createdAt: 1 })
+  const snapshots = await ProfileSnapshot.find({ userId: req.user.id }).sort({ createdAt: 1 })
   res.json({ history: snapshots.map(formatSnapshot) })
 }
 
-async function addSnapshot(profile) {
+async function addSnapshot(userId, profile) {
   // Skip the snapshot when nothing changed since the last one
-  const latest = await ProfileSnapshot.findOne().sort({ createdAt: -1 })
+  const latest = await ProfileSnapshot.findOne({ userId }).sort({ createdAt: -1 })
   const isUnchanged = latest && SNAPSHOT_FIELDS.every((field) => latest[field] === profile[field])
 
   if (isUnchanged) {
@@ -41,20 +44,24 @@ async function addSnapshot(profile) {
   for (const field of SNAPSHOT_FIELDS) {
     values[field] = profile[field]
   }
-  return { created: true, snapshot: await ProfileSnapshot.create(values) }
+  return {
+    created: true,
+    snapshot: await ProfileSnapshot.create({ ...values, userId }),
+  }
 }
 
 // POST /api/history
 // Copies the saved profile into the history. The data comes from the database,
 // not from the request, so the history always matches the profile.
 export async function createSnapshot(req, res) {
-  const profile = await FinancialProfile.findById(PROFILE_ID)
+  const userId = req.user.id
+  const profile = await FinancialProfile.findOne({ userId })
 
   if (!profile) {
     return res.status(404).json({ message: 'Save your financial profile first.' })
   }
 
-  const { created, snapshot } = await runInOrder(() => addSnapshot(profile))
+  const { created, snapshot } = await runInOrder(() => addSnapshot(userId, profile))
 
   res.status(created ? 201 : 200).json({ created, snapshot: formatSnapshot(snapshot) })
 }

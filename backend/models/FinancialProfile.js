@@ -5,10 +5,6 @@ import mongoose from 'mongoose'
 mongoose.Schema.Types.Number.cast(false)
 mongoose.Schema.Types.String.cast(false)
 
-// This version of the app has one demo user, so there is one profile.
-// A fixed _id means MongoDB can never hold a second one.
-export const PROFILE_ID = 'demo-user'
-
 export const PAYMENT_STATUSES = ['up-to-date', 'overdue', 'seriously-overdue']
 
 const MAX_AMOUNT = 1000000000 // 100 crore
@@ -20,7 +16,11 @@ const wholeNumber = {
 
 const financialProfileSchema = new mongoose.Schema(
   {
-    _id: { type: String, default: PROFILE_ID },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
 
     // Typed in by the user from their own report. Never calculated by this app.
     creditScore: {
@@ -77,6 +77,14 @@ const financialProfileSchema = new mongoose.Schema(
   },
   // timestamps adds createdAt and updatedAt automatically
   { timestamps: true, versionKey: false },
+)
+
+financialProfileSchema.index(
+  { userId: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { userId: { $type: 'objectId' } },
+  },
 )
 
 // Checks that compare two fields with each other
