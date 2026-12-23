@@ -1,0 +1,151 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dashboard-wide {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+}
+
+/* Let the chart fill the card when the card beside it is taller */
+.dashboard-wide .chart {
+  flex-grow: 1;
+}
+
+.big-number {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.big-number span {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Credit score gauge */
+.gauge {
+  position: relative;
+  max-width: 250px;
+  margin: 0 auto;
+}
+
+.gauge svg {
+  display: block;
+  width: 100%;
+}
+
+.gauge path {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.gauge-track {
+  stroke: #e8ecf4;
+}
+
+.gauge-fill {
+  stroke: var(--blue);
+}
+
+.gauge-score {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  left: 0;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.gauge-range {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.score-category {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Balance and limit */
+.money-list {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.money-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+}
+
+.money-list dt {
+  color: var(--muted);
+}
+
+.money-list dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Recommendation preview */
+.preview-list li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.preview-list li:last-child {
+  padding-bottom: 0;
+}
+
+.preview-list h3 {
+  font-size: 15px;
+}
+
+.preview-list p {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 1120px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Move the last card up to fill the empty space next to payment history */
+    grid-auto-flow: dense;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .dashboard-wide {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,31 @@
+# Applies to the whole project. backend/ and frontend/ also have their own .gitignore.
+
+# Dependencies
+node_modules/
+
+# Build output and test reports
+dist/
+build/
+coverage/
+
+# Environment files (keep the examples)
+.env
+.env.*
+!.env.example
+*.local
+
+# Private keys and certificates
+*.pem
+*.key
+
+# Database exports made with mongodump
+dump/
+
+# Logs
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
